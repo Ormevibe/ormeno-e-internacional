@@ -1,0 +1,26 @@
+<section class="telemetry-section" id="telemetria" aria-labelledby="telemetry-title">
+  <div class="section telemetry-layout">
+    <div class="telemetry-copy">
+      <p class="eyebrow"><span class="section-index">02</span> Datos de carretera</p>
+      <h2 id="telemetry-title">El viaje,<br><em>en números.</em></h2>
+      <p class="telemetry-description">Kilómetros ETS2, entregas completadas y conductores.</p>
+      <div class="connection-state" id="connection-state" role="status" aria-live="polite">
+        <span class="state-light"></span>
+        <span class="state-copy">Conectando con Trucky…</span>
+      </div>
+      <p class="sync-note">Última sincronización <time id="last-sync">Aún no disponible</time></p>
+    </div>
+    <div class="telemetry-panel">
+      <div class="telemetry-panel-head">
+        <div><span class="panel-kicker">PANEL DE FLOTA</span><h3>Datos por empresa</h3></div>
+        <span class="live-label"><i></i> 5 MIN</span>
+      </div>
+      <div class="company-view-switch" role="group" aria-label="Mostrar datos de empresa">
+        <button class="is-selected" type="button" data-telemetry-company="both" aria-pressed="true">Ambas</button>
+        <button type="button" data-telemetry-company="41537" aria-pressed="false">Expreso Internacional</button>
+        <button type="button" data-telemetry-company="50766" aria-pressed="false">Ormeño</button>
+      </div>
+      <div class="company-telemetry-grid" id="company-telemetry-grid" aria-live="polite"></div>
+    </div>
+  </div>
+</section>

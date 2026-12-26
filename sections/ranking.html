@@ -1,0 +1,27 @@
+<section class="ranking-section" id="ranking" aria-labelledby="ranking-title">
+  <div class="section ranking-layout">
+    <div class="ranking-intro">
+      <p class="eyebrow"><span class="section-index">04</span> El volante al mando</p>
+      <h2 id="ranking-title">Quienes<br><em>abren camino.</em></h2>
+      <div class="ranking-tabs" role="tablist" aria-label="Periodo del ranking">
+        <button class="is-selected" id="tab-month" type="button" role="tab" aria-selected="true" aria-controls="ranking-panel" data-period="month">Este mes</button>
+        <button id="tab-alltime" type="button" role="tab" aria-selected="false" aria-controls="ranking-panel" data-period="alltime">Acumulado</button>
+      </div>
+    </div>
+    <div class="ranking-board" id="ranking-panel" role="tabpanel" aria-labelledby="tab-month">
+      <div class="ranking-company-switch" role="group" aria-label="Empresa del ranking">
+        <button class="is-selected" type="button" data-ranking-company="both" aria-pressed="true">Ambas</button>
+        <button type="button" data-ranking-company="41537" aria-pressed="false">Expreso Internacional</button>
+        <button type="button" data-ranking-company="50766" aria-pressed="false">Ormeño</button>
+      </div>
+      <div class="podium">
+        <div class="podium-place second"><span class="medal">02</span><span class="podium-avatar">—</span><strong class="podium-name">Por confirmar</strong><small class="podium-company">EMPRESA</small><span class="podium-distance">— km</span><span class="podium-base">2</span></div>
+        <div class="podium-place first"><span class="medal">01</span><span class="podium-avatar">—</span><strong class="podium-name">Por confirmar</strong><small class="podium-company">EMPRESA</small><span class="podium-distance">— km</span><span class="podium-base">1</span></div>
+        <div class="podium-place third"><span class="medal">03</span><span class="podium-avatar">—</span><strong class="podium-name">Por confirmar</strong><small class="podium-company">EMPRESA</small><span class="podium-distance">— km</span><span class="podium-base">3</span></div>
+      </div>
+      <div class="ranking-empty" id="ranking-empty">El ranking estará disponible cuando se conecten los datos públicos de Trucky.</div>
+      <div class="ranking-list" id="ranking-list"></div>
+      <button class="more-button" type="button" id="ranking-more" hidden>Ver más <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</section>
