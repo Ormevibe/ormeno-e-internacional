@@ -1,6 +1,5 @@
 "use strict";
 
-const APPLICATION_EMAIL = "ormeinternacionalpsv@gmail.com";
 const COMPANY_NAMES = {
   exi: "Expreso Internacional",
   ormeno: "Ormeño"
@@ -88,50 +87,57 @@ module.exports = async function handler(req, res) {
     return respond(res, 400, "Escribe un número de celular válido.");
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const sender = process.env.APPLICATION_FROM_EMAIL;
-  if (!apiKey || !sender) {
-    console.error("Falta configurar RESEND_API_KEY o APPLICATION_FROM_EMAIL en el entorno de Vercel.");
+  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
+  if (!webhookUrl) {
+    console.error("Falta configurar DISCORD_WEBHOOK_URL en el entorno de Vercel.");
     return respond(res, 503, "El formulario aún no está configurado. Intenta nuevamente más tarde.");
   }
 
-  const text = [
-    "Nueva solicitud para la alianza EXI × Ormeño",
-    "",
-    `Empresa solicitada: ${COMPANY_NAMES[application.company]}`,
-    `Nombre de usuario: ${application.username}`,
-    `Perfil o ID de Trucky: ${application.truckyProfile}`,
-    `Usuario de Discord: ${application.discord}`,
-    `Número de celular: ${application.phone}`,
-    `Disponibilidad semanal: ${AVAILABILITY_OPTIONS[application.availability]}`,
-    "",
-    "Experiencia:",
-    application.message || "No indicada"
-  ].join("\n");
+  let webhook;
+  try {
+    webhook = new URL(webhookUrl);
+  } catch (error) {
+    console.error("DISCORD_WEBHOOK_URL no contiene una URL válida.");
+    return respond(res, 503, "La configuración de Discord no es válida. Intenta nuevamente más tarde.");
+  }
+  if (webhook.protocol !== "https:" ||
+      !["discord.com", "discordapp.com"].includes(webhook.hostname) ||
+      !/^\/api\/webhooks\/\d+\/[A-Za-z0-9._-]+\/?$/.test(webhook.pathname)) {
+    console.error("DISCORD_WEBHOOK_URL no apunta a un webhook oficial de Discord.");
+    return respond(res, 503, "La configuración de Discord no es válida. Intenta nuevamente más tarde.");
+  }
 
   let response;
   try {
-    response = await fetch("https://api.resend.com/emails", {
+    response = await fetch(webhook, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: sender,
-        to: [APPLICATION_EMAIL],
-        subject: `Solicitud de ingreso · ${COMPANY_NAMES[application.company]}`,
-        text
+        embeds: [{
+          title: "Nueva solicitud de postulación",
+          color: 0x278a65,
+          fields: [
+            { name: "Empresa", value: COMPANY_NAMES[application.company], inline: true },
+            { name: "Nombre de usuario", value: application.username, inline: true },
+            { name: "Celular", value: application.phone, inline: true },
+            { name: "Perfil o ID de Trucky", value: application.truckyProfile },
+            { name: "Usuario de Discord", value: application.discord, inline: true },
+            { name: "Disponibilidad semanal", value: AVAILABILITY_OPTIONS[application.availability], inline: true },
+            { name: "Experiencia", value: application.message || "No indicada" }
+          ],
+          timestamp: new Date().toISOString()
+        }],
+        allowed_mentions: { parse: [] }
       })
     });
   } catch (error) {
-    console.error("No se pudo conectar con el proveedor de correo.", error);
-    return respond(res, 502, "No se pudo conectar con el servicio de correo. Intenta más tarde.");
+    console.error("No se pudo conectar con Discord.", error);
+    return respond(res, 502, "No se pudo conectar con Discord. Intenta nuevamente más tarde.");
   }
 
   if (!response.ok) {
-    console.error(`El proveedor de correo respondió HTTP ${response.status}.`);
-    return respond(res, 502, "El servicio de correo no aceptó la solicitud. Intenta más tarde.");
+    console.error(`Discord respondió HTTP ${response.status} al recibir la solicitud.`);
+    return respond(res, 502, "Discord no aceptó la solicitud. Intenta nuevamente más tarde.");
   }
 
   return respond(res, 200, "¡Solicitud enviada! El equipo revisará tus datos y se pondrá en contacto contigo.");
