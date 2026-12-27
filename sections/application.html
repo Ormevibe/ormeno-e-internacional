@@ -1,0 +1,62 @@
+<section class="application-section" id="postulacion" aria-labelledby="application-title">
+  <div class="section application-layout">
+    <div class="application-copy">
+      <p class="eyebrow"><span class="section-index">08</span> Súmate a la ruta</p>
+      <h2 id="application-title">¿Listo para<br><em>rodar con nosotros?</em></h2>
+      <p>Cuéntanos un poco sobre ti y el equipo al que te gustaría unirte. La solicitud se enviará al correo de administración para su revisión.</p>
+      <p class="application-note">No solicitamos contraseñas de Trucky ni de Discord.</p>
+    </div>
+    <form class="application-form" id="application-form" action="/api/applications" method="post">
+      <div class="application-fields">
+        <label>
+          Nombre de usuario <span aria-hidden="true">*</span>
+          <input name="username" type="text" maxlength="80" autocomplete="nickname" required>
+        </label>
+        <label>
+          Empresa a la que postulas <span aria-hidden="true">*</span>
+          <select name="company" required>
+            <option value="">Elige una empresa</option>
+            <option value="exi">Expreso Internacional</option>
+            <option value="ormeno">Ormeño</option>
+          </select>
+        </label>
+        <label>
+          ID o enlace de tu perfil de Trucky <span aria-hidden="true">*</span>
+          <input name="truckyProfile" type="text" maxlength="200" placeholder="Ej.: https://hub.truckyapp.com/user/..." required>
+        </label>
+        <label>
+          Usuario de Discord <span aria-hidden="true">*</span>
+          <input name="discord" type="text" maxlength="80" placeholder="Ej.: usuario123" required>
+        </label>
+        <label class="application-field-wide">
+          Número de celular <span aria-hidden="true">*</span>
+          <input name="phone" type="tel" maxlength="25" autocomplete="tel" placeholder="Ej.: +51 999 999 999" required>
+        </label>
+        <label class="application-field-wide">
+          ¿Cuántas horas por semana podrías dedicar? <span aria-hidden="true">*</span>
+          <select name="availability" required>
+            <option value="">Elige tu disponibilidad semanal</option>
+            <option value="under_3">Menos de 3 horas</option>
+            <option value="3_5">De 3 a 5 horas</option>
+            <option value="6_10">De 6 a 10 horas</option>
+            <option value="over_10">Más de 10 horas</option>
+            <option value="variable">Mi horario varía cada semana</option>
+          </select>
+        </label>
+        <label class="application-field-wide">
+          Cuéntanos sobre tu experiencia <small>(opcional)</small>
+          <textarea name="message" rows="4" maxlength="1000"></textarea>
+        </label>
+      </div>
+      <div class="application-honeypot" aria-hidden="true">
+        <label>Deja este campo vacío<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <label class="application-consent">
+        <input name="consent" type="checkbox" value="accepted" required>
+        <span>Autorizo el uso de estos datos para evaluar mi solicitud. Leí el <a href="conditions.html" target="_blank" rel="noopener noreferrer">aviso de privacidad</a>.</span>
+      </label>
+      <button class="button application-submit" id="application-submit" type="submit">Enviar solicitud <span aria-hidden="true">↗</span></button>
+      <p class="application-status" id="application-status" role="status" aria-live="polite">Los campos con * son necesarios para enviar la solicitud.</p>
+    </form>
+  </div>
+</section>

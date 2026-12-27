@@ -9,7 +9,7 @@
     "sections/ranking.html",
     "sections/team.html",
     "sections/community.html",
-    "sections/closing.html",
+    "sections/application.html",
     "sections/footer.html",
     "sections/dialogs.html"
   ];
@@ -17,7 +17,7 @@
 
   async function loadPage() {
     const markup = await Promise.all(partials.map(async (path) => {
-      const response = await fetch(path);
+      const response = await fetch(path, { cache: "no-cache" });
       if (!response.ok) throw new Error(`No se pudo cargar ${path} (HTTP ${response.status}).`);
       return response.text();
     }));

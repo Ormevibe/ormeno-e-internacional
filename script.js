@@ -257,15 +257,16 @@
         ? snapshot.members.filter((member) => !isAdministrativeAccount(member)).length
         : companyMemberCount === null ? null : Math.max(0, companyMemberCount - 1);
       const values = [
-        ["Km acumulados", formatDistance(annualDistance(snapshot))],
-        ["Km este mes", formatDistance(monthlyDistance(snapshot))],
+        ["Km acumulados", formatDistance(annualDistance(snapshot)), "distance"],
+        ["Km este mes", formatDistance(monthlyDistance(snapshot)), "distance"],
         ["Entregas este mes", formatCount(numberFrom(snapshot && snapshot.monthlyStats, ["ets2.jobs_completed"]))],
         ["Conductores", formatCount(memberCount)]
       ];
       const stats = document.createElement("dl");
       stats.className = "company-telemetry-stats";
-      values.forEach(([label, value]) => {
+      values.forEach(([label, value, metric]) => {
         const item = document.createElement("div");
+        if (metric) item.dataset.metric = metric;
         const term = document.createElement("dt");
         const description = document.createElement("dd");
         term.textContent = label;
@@ -671,6 +672,45 @@
   }
   refreshTrucky();
   window.setInterval(() => refreshTrucky(), CACHE_TTL);
+
+  const applicationForm = get("application-form");
+  const applicationStatus = get("application-status");
+  const applicationSubmit = get("application-submit");
+  applicationForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!applicationForm.reportValidity()) return;
+
+    applicationSubmit.disabled = true;
+    applicationStatus.dataset.state = "sending";
+    applicationStatus.textContent = "Enviando tu solicitud…";
+    try {
+      const response = await fetch(applicationForm.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(applicationForm)))
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch (error) {
+        throw new Error("El servidor respondió con un formato inesperado. Intenta más tarde.");
+      }
+      if (!response.ok) {
+        throw new Error(result.message || "No se pudo enviar la solicitud. Intenta más tarde.");
+      }
+      applicationForm.reset();
+      applicationStatus.dataset.state = "success";
+      applicationStatus.textContent = result.message;
+    } catch (error) {
+      console.error("No se pudo enviar la solicitud de ingreso.", error);
+      applicationStatus.dataset.state = "error";
+      applicationStatus.textContent = error instanceof Error
+        ? error.message
+        : "No se pudo enviar la solicitud. Intenta más tarde.";
+    } finally {
+      applicationSubmit.disabled = false;
+    }
+  });
 
   get("current-year").textContent = new Date().getFullYear();
   const notice = get("community-notice");
