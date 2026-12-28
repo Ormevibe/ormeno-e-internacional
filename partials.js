@@ -5,6 +5,7 @@
     "sections/hero.html",
     "sections/companies.html",
     "sections/telemetry.html",
+    "sections/gallery.html",
     "sections/fleet.html",
     "sections/ranking.html",
     "sections/team.html",
@@ -25,7 +26,7 @@
     container.setAttribute("aria-busy", "false");
 
     const app = document.createElement("script");
-    app.src = "script.js";
+    app.src = "script.js?v=20261227-gallery-01";
     document.body.append(app);
   }
 

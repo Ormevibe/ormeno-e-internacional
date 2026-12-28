@@ -7,9 +7,42 @@
     "41537": { name: "Expreso Internacional", shortName: "EXI", color: "exi", logo: "IMG/Logo EXI.png", hubUrl: "https://hub.truckyapp.com/company/41537" },
     "50766": { name: "Ormeño", shortName: "Ormeño", color: "ormeno", logo: "IMG/Logo Ormeño.png", hubUrl: "https://hub.truckyapp.com/company/50766" }
   };
-  const fleetCategories = [
-    "G8", "G7 15 M", "Busscar DD", "Busscar Panorámico", "Cargo", "Comil 1 piso", "Comil 2023",
-    "G6", "G7 1200", "G7 Mercedes", "Irizar", "Zeus 3", "Zeus 5", "Grupal"
+  const groupPhotos = [
+    { src: "IMG/Buses_Grupo/1.jpeg", title: "Caravana en Perú Server · 01" },
+    { src: "IMG/Buses_Grupo/2.jpeg", title: "Caravana en Perú Server · 02" },
+    { src: "IMG/Buses_Grupo/3.jpeg", title: "Caravana en Perú Server · 03" },
+    { src: "IMG/Buses_Grupo/4.jpeg", title: "Caravana en Perú Server · 04" },
+    { src: "IMG/Buses_Grupo/5.jpeg", title: "Caravana en Perú Server · 05" },
+    { src: "IMG/Buses_Grupo/7.jpeg", title: "Caravana en Perú Server · 06" }
+  ];
+  const fleetPhotos = [
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/01_internacional_2284.webp", title: "Unidad 2284" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/01_unidad_2284_oficial.png", title: "Unidad 2284 · otra vista" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/02_internacional_2060.webp", title: "Unidad 2060" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/02_terminal_hatun_xauxa_jauja.jpg", title: "Terminal Hatun Xauxa · Jauja" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/03_internacional_2060_otro_angulo.jpeg", title: "Unidad 2060 · otro ángulo" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/04_internacional_8040.webp", title: "Unidad 8040" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/05_internacional_2282.webp", title: "Unidad 2282" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/8_turimo_central.jpg", title: "Turismo Central · costa" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/9_turismo_central.jpeg", title: "Turismo Central · carretera" },
+    { companyId: "41537", src: "IMG/Expreso_Internacional_Turismo_Central/Imagen 10.jpeg", title: "Unidad 2246" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/01_comil_royal_class_puente.jpg", title: "Comil Royal Class · puente" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/01_ormeno_128.webp", title: "Unidad 128" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/02_neoplan_skyliner.jpg", title: "Neoplan Skyliner" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/02_ormeno_blanco_doble_piso.webp", title: "Doble piso blanco" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/03_irizar_century_iii.jpg", title: "Irizar Century III" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/03_ormeno_122.webp", title: "Unidad 122" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/04_comil_campione_121.jpg", title: "Comil Campione 121" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/04_ormeno_112_un_piso.webp", title: "Unidad 112 · un piso" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/05_comil_campione_en_los_andes.jpg", title: "Comil Campione · Andes" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/05_ormeno_terminal.webp", title: "Unidad Ormeño · terminal" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/06_comil_campione_1304_vista_trasera.jpg", title: "Comil Campione 1304 · vista trasera" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/07_unidad_129_terminal.jpg", title: "Unidad 129 · terminal" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/08_busscar_panoramico_dd.jpg", title: "Busscar Panorámico DD" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/09_unidad_1304_machu_picchu.jpg", title: "Unidad 1304 · Machu Picchu" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/11_comil_campione_vision_1310.jpg", title: "Comil Campione Vision 1310" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/12_royal_class.jpg", title: "Royal Class" },
+    { companyId: "50766", src: "IMG/Ormeno_Internacional/13_foto_historica.jpg", title: "Foto histórica de Ormeño" }
   ];
   const CACHE_KEY = "exi-ormeno-trucky-v3";
   const CACHE_TTL = 5 * 60 * 1000;
@@ -44,6 +77,11 @@
     menu.setAttribute("aria-label", isOpen ? "Cerrar navegación" : "Abrir navegación");
     nav.classList.toggle("is-open", isOpen);
   });
+  get("mobile-apply").addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-label", "Abrir navegación");
+    nav.classList.remove("is-open");
+  });
   selectors(".site-nav a").forEach((link) => link.addEventListener("click", () => {
     menu.setAttribute("aria-expanded", "false");
     menu.setAttribute("aria-label", "Abrir navegación");
@@ -66,28 +104,71 @@
   const fleetViewport = get("fleet-viewport");
   const fleetDialog = get("fleet-dialog");
   const dialogTitle = get("fleet-dialog-title");
+  const dialogPhoto = get("fleet-dialog-photo");
   const dialogCompany = document.querySelector(".dialog-company");
   let fleetOffset = 0;
   let autoplayTimer;
   let pointerStart = null;
   let dragging = false;
 
-  fleetCategories.forEach((name, index) => {
-    const companyId = index % 2 === 0 ? "41537" : "50766";
-    const company = companies[companyId];
+  function openPhoto(photo, companyName) {
+    dialogTitle.textContent = photo.title;
+    dialogPhoto.src = photo.src;
+    dialogPhoto.alt = photo.title;
+    dialogCompany.textContent = companyName;
+    fleetDialog.showModal();
+  }
+
+  groupPhotos.forEach((photo) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "group-photo";
+    card.setAttribute("aria-label", `${photo.title}. Ampliar fotografía`);
+    const image = document.createElement("img");
+    image.src = photo.src;
+    image.alt = photo.title;
+    image.loading = "lazy";
+    image.decoding = "async";
+    const caption = document.createElement("span");
+    caption.textContent = photo.title;
+    card.append(image, caption);
+    card.addEventListener("click", () => openPhoto(photo, "Caravana EXI × Ormeño"));
+    get("group-gallery").append(card);
+  });
+
+  fleetPhotos.forEach((photo, index) => {
+    const company = companies[photo.companyId];
     const card = document.createElement("button");
     card.type = "button";
     card.className = "fleet-card";
-    card.dataset.company = companyId;
-    card.setAttribute("aria-label", `${name}, ${company.name}. Abrir detalle`);
-    card.innerHTML = `<span class="fleet-meta"><span>UNIDAD ${String(index + 1).padStart(2, "0")}</span><b>${company.shortName}</b></span><span class="fleet-art" aria-hidden="true"><span class="coach-illustration"><span></span></span></span><h3>${name}</h3><span class="card-arrow" aria-hidden="true">↗</span>`;
-    card.addEventListener("click", () => {
-      dialogTitle.textContent = name;
-      dialogCompany.textContent = company.name;
-      fleetDialog.showModal();
-    });
+    card.dataset.company = photo.companyId;
+    card.setAttribute("aria-label", `${photo.title}, ${company.name}. Ampliar fotografía`);
+    const meta = document.createElement("span");
+    meta.className = "fleet-meta";
+    const number = document.createElement("span");
+    number.textContent = `FOTO ${String(index + 1).padStart(2, "0")}`;
+    const companyLabel = document.createElement("b");
+    companyLabel.textContent = company.shortName;
+    meta.append(number, companyLabel);
+    const art = document.createElement("span");
+    art.className = "fleet-art";
+    const image = document.createElement("img");
+    image.src = photo.src;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    art.append(image);
+    const title = document.createElement("h3");
+    title.textContent = photo.title;
+    const arrow = document.createElement("span");
+    arrow.className = "card-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    card.append(meta, art, title, arrow);
+    card.addEventListener("click", () => openPhoto(photo, company.name));
     fleetTrack.append(card);
   });
+  get("fleet-count").textContent = `${fleetPhotos.length} FOTOS`;
 
   function visibleFleetCards() {
     return selectors(".fleet-card:not([hidden])", fleetTrack);
@@ -108,7 +189,7 @@
     });
     fleetOffset = 0;
     fleetTrack.style.transform = "translateX(0)";
-    get("fleet-count").textContent = `${visibleFleetCards().length} MODELOS`;
+    get("fleet-count").textContent = `${visibleFleetCards().length} FOTOS`;
     selectors("[data-fleet-filter]").forEach((button) => {
       const selected = button.dataset.fleetFilter === filter;
       button.classList.toggle("is-selected", selected);
